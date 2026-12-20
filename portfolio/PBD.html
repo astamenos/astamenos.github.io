@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problematic By Design | Accessible Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Spectral:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&family=Space+Mono&display=swap"
+      rel="stylesheet">
+
+    <style>
+      :root {
+        --font-authority: 'DM Serif Display', serif;
+        --font-utility: 'Syne', sans-serif;
+        --font-forensic: 'Spectral', serif;
+        --font-technical: 'Space Mono', monospace;
+
+        /* PRIMITIVES */
+        --void-900: #000000;
+        --void-800: #0B1426;
+        --void-700: #1A2538;
+        --void-600: #2C3B52;
+        --void-400: #516280;
+        --forensic-100: #F5F5F5;
+        --forensic-200: #E0E0E0;
+        --forensic-300: #BDBDBD;
+        --forensic-400: #9E9E9E;
+        --forensic-500: #757575;
+        --forensic-600: #616161;
+        --gold-bright: #DDCBA3;
+        --gold_deep: #A68E6B;
+        --amber: #FFBF00;
+      }
+
+      /* --- DARK MODE (CORRECTED) --- */
+      body.theme-dark {
+        --bg-default: var(--void-900);
+        --bg-elevated: var(--void-800);
+        --bg-subtle: var(--void-700);
+        --text-primary: var(--forensic-100);
+        --text-secondary: var(--forensic-400);
+        /* FIXED: Shifted to 500 for AA compliance (approx 4.7:1) */
+        --text-tertiary: var(--forensic-500);
+        --action-primary: var(--gold-bright);
+        --action-text: var(--void-900);
+        --action-warning: var(--amber);
+        --border-default: var(--void-700);
+        --border-accent: var(--gold-bright);
+      }
+
+      /* --- LIGHT MODE (CORRECTED) --- */
+      body.theme-light {
+        --bg-default: var(--forensic-100);
+        --bg-elevated: var(--forensic-200);
+        --bg-subtle: var(--forensic-300);
+        --text-primary: var(--void-900);
+        --text-secondary: var(--void-600);
+        --text-tertiary: var(--void-400);
+        --action-primary: var(--gold_deep);
+        /* FIXED: Using black text on gold for AA compliance (approx 5.9:1) */
+        --action-text: var(--void-900);
+        --action-warning: #B8860B;
+        --border-default: var(--forensic-300);
+        --border-accent: var(--gold_deep);
+      }
+
+      /* BASE */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+
+      body {
+        background-color: var(--bg-default);
+        color: var(--text-primary);
+        font-family: var(--font-utility);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding: 60px 20px;
+      }
+
+      /* COMPONENTS */
+      .controls {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: var(--bg-elevated);
+        padding: 10px 20px;
+        border: 1px solid var(--border-default);
+        border-radius: 50px;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        z-index: 100;
+      }
+
+      button.toggle {
+        cursor: pointer;
+        background: var(--action-primary);
+        color: var(--action-text);
+        border: none;
+        padding: 6px 14px;
+        font-family: var(--font-utility);
+        font-weight: 800;
+        border-radius: 20px;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+      }
+
+      .container {
+        max-width: 900px;
+        width: 100%;
+      }
+
+      header {
+        margin-bottom: 60px;
+        border-left: 4px solid var(--border-accent);
+        padding-left: 30px;
+      }
+
+      h1 {
+        font-family: var(--font-authority);
+        font-size: clamp(2.5rem, 8vw, 4rem);
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .subtitle {
+        font-family: var(--font-forensic);
+        font-style: italic;
+        color: var(--text-secondary);
+        font-size: 1.2rem;
+        margin-top: 10px;
+      }
+
+      .showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+      }
+
+      .card {
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-default);
+        padding: 40px;
+        position: relative;
+      }
+
+      h2 {
+        font-family: var(--font-authority);
+        margin-bottom: 25px;
+        font-size: 1.6rem;
+        color: var(--text-primary);
+      }
+
+      .btn {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        text-align: center;
+        text-decoration: none;
+        font-family: var(--font-utility);
+        font-weight: 700;
+        border-radius: 2px;
+        margin-bottom: 15px;
+      }
+
+      .btn-primary {
+        background: var(--action-primary);
+        color: var(--action-text);
+        border: none;
+      }
+
+      .btn-secondary {
+        border: 1px solid var(--border-default);
+        color: var(--text-primary);
+      }
+
+      /* TYPOGRAPHY UTILS */
+      .authority {
+        font-family: var(--font-authority);
+        text-transform: uppercase;
+      }
+
+      .forensic {
+        font-family: var(--font-forensic);
+      }
+
+      .technical {
+        font-family: var(--font-technical);
+        text-transform: lowercase;
+        font-size: 0.8rem;
+        opacity: 0.7;
+      }
+
+      .text-s {
+        color: var(--text-secondary);
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+
+      .text-t {
+        color: var(--text-tertiary);
+        font-size: 0.8rem;
+      }
+
+      .notation-box {
+        margin-top: 20px;
+        padding: 15px;
+        background: var(--bg-subtle);
+        border-left: 2px solid var(--border-accent);
+      }
+    </style>
+  </head>
+
+  <body class="theme-dark">
+
+    <div class="controls">
+      <span class="technical">[mode: <span id="mode-label">dark</span>]</span>
+      <button class="toggle" onclick="toggleTheme()">Switch Mode</button>
+    </div>
+
+    <div class="container">
+      <header>
+        <h1 class="authority">The Ouroboros</h1>
+        <p class="subtitle forensic">Problematic By Design — Accessibility Audit v1.2</p>
+      </header>
+
+      <div class="showcase-grid">
+        <!-- TYPOGRAPHY -->
+        <div class="card">
+          <h2 class="authority">Hierarchy</h2>
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div>
+              <span class="technical">class: text_primary</span>
+              <p style="font-size: 1.1rem;">The authority of the primary data stream.</p>
+            </div>
+            <div>
+              <span class="technical">class: text_secondary</span>
+              <p class="text-s">Secondary information for contextual support.</p>
+            </div>
+            <div>
+              <span class="technical">class: text_tertiary</span>
+              <p class="text-t">Low-priority metadata and system logs.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="card">
+          <h2 class="authority">Interactions</h2>
+          <a href="#" class="btn btn-primary">Sovereign Action</a>
+          <a href="#" class="btn btn-secondary">Neutral Response</a>
+
+          <div class="notation-box">
+            <span class="technical" style="color: var(--action-warning);">⚠ status_check:
+              nominal</span>
+            <p class="forensic text-t" style="margin-top: 5px;">System integrity within parameters.
+            </p>
+          </div>
+        </div>
+
+        <!-- SCALE -->
+        <div class="card" style="grid-column: span 2;">
+          <h2 class="authority">Structural Tension</h2>
+          <p class="text-s">This layout demonstrates the interaction between massive typographic
+            headers and microscopic technical notations. By fixing the contrast ratios, we maintain
+            this aesthetic tension without sacrificing legibility.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function toggleTheme() {
+        const body = document.body;
+        const label = document.getElementById('mode-label');
+        if (body.classList.contains('theme-dark')) {
+          body.classList.replace('theme-dark', 'theme-light');
+          label.innerText = 'light';
+        } else {
+          body.classList.replace('theme-light', 'theme-dark');
+          label.innerText = 'dark';
+        }
+      }
+    </script>
+  </body>
+
+</html>
