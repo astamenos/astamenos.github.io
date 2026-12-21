@@ -86,57 +86,35 @@ main {
   margin-bottom: var(--space-5);
 }
 
-// Generic grid and card (class names come from the homepage markup).
-.grid {
+.work-grid {
   display: grid;
   gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
 }
 
-.grid--2 {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.grid--3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.grid--4 {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-@media (max-width: 40rem) {
-  .grid--2,
-  .grid--3,
-  .grid--4 {
-    grid-template-columns: 1fr;
-  }
-}
-
-.card {
+.work-card a {
+  display: block;
+  height: 100%;
   padding: var(--space-3);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
   transition: border-color 150ms ease;
 }
 
-.card:hover,
-.card:focus-within {
+.work-card a:hover,
+.work-card a:focus-visible {
   border-color: var(--accent);
 }
 
-.card a {
-  display: block;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.card h3 {
+.work-card h3 {
   margin-bottom: var(--space-1);
   font-size: 1.4rem;
 }
 
-.card p {
+.work-card p {
   color: var(--ink-subdued);
 }
 
