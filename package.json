@@ -4,15 +4,12 @@
   "description": "Apostolos Stamenos website",
   "scripts": {
     "predev": "lsof -ti:35729 | xargs kill -9 2>/dev/null || true",
-    "dev": "bundle exec jekyll serve --livereload",
-    "build": "bundle exec jekyll build",
-    "verify": "bundle exec jekyll build --strict_front_matter --trace"
+    "sass:build": "sass --load-path=_scss --no-source-map src/scss/main.scss assets/css/main.css",
+    "dev": "npm run sass:build && bundle exec jekyll serve --livereload",
+    "build": "npm run sass:build && bundle exec jekyll build",
+    "verify": "npm run sass:build && bundle exec jekyll build --strict_front_matter --trace"
   },
-  "dependencies": {
-    "@tailwindcss/cli": "^4.3.0",
-    "tailwindcss": "^4.3.3"
-  },
-  "allowScripts": {
-    "@parcel/watcher@2.6.0": true
+  "devDependencies": {
+    "sass": "1.89.2"
   }
 }
