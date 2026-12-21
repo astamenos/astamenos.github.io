@@ -60,9 +60,7 @@
       rel="stylesheet" />
     {% if page.noindex %}
     <meta name="robots" content="noindex,nofollow" />{% endif %}
-    <link rel="stylesheet" href="{{ '/assets/css/personal.css' | relative_url }}" />
-    {% if page.layout == 'dashboard' %}
-    <link rel="stylesheet" href="{{ '/assets/css/dashboard.css' | relative_url }}" />{% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
     {% if page.extra_css %}
     <link rel="stylesheet"
       href="{{ '/assets/css/' | append: page.extra_css | append: '.css' | relative_url }}" />{%
