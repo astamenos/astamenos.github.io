@@ -1,37 +1,31 @@
 ---
-layout: home
-name_line1: Apostolos
-name_line2: Stamenos
-eyebrow: Statistics. Systems. Stories.
-tagline: >
-  Biostatistician and federal technologist. I build rigorous systems,
-  and I write about what happens when institutions fail the people they
-  promised to serve.
-cta_label: Read the CV
-cta_url: "/cv/"
-cta2_label: OUROBOROS Consulting
-cta2_url: "https://ouroborosconsulting.org"
-bio: >
-  I am a biostatistician, a federal technologist, and a writer.
-
-
-  By training I am a statistician. I hold a master's in statistics from
-  North Carolina State University. My research builds Bayesian methods for
-  brain imaging and high-dimensional health data.
-
-
-  By trade I have built mission-critical systems. At the Department of
-  Health and Human Services I helped lead the transition of HHS Protect
-  and Vaccines.gov during the national COVID response. I engineered
-  FedRAMP-compliant machine learning tooling on Palantir Foundry and
-  mentored a team of eleven.
-
-
-  By conviction I work for people institutions have failed. I founded
-  OUROBOROS Consulting to bring rigorous technical and statistical work to
-  survivors, whistleblowers, and the advocates who stand with them.
-
-
-  This site is where those threads meet. The statistics, the systems, and
-  the stories.
+layout: default
+description: "Graphic and UI/UX design by Apostolos Stamenos."
 ---
+<main id="main">
+  <header class="intro">
+    <h1>Apostolos Stamenos</h1>
+    <p class="intro-line">Graphic and UI/UX designer. Statistician. Builder of private AI.</p>
+  </header>
+
+  <section class="work" aria-labelledby="work-heading">
+    <h2 id="work-heading">Work</h2>
+    <ul class="work-grid">
+      <li class="work-card">
+        <a href="{{ '/portfolio/PBD.html' | relative_url }}">
+          <h3>Problematic By Design</h3>
+          <p>A design system showcase and accessibility audit. Type hierarchy, interactions, and a light and dark mode.</p>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="links" aria-labelledby="links-heading">
+    <h2 id="links-heading">Elsewhere</h2>
+    <ul>
+      <li><a href="{{ '/cv/' | relative_url }}">CV</a></li>
+      <li><a href="https://ouroborosconsulting.org">OUROBOROS Consulting</a> (private AI for confidential data)</li>
+      <li><a href="{{ site.linkedin_url }}">LinkedIn</a></li>
+    </ul>
+  </section>
+</main>
