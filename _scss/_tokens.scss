@@ -1,0 +1,47 @@
+// Default theme. Dark ground, parchment ink, gold accent.
+// Add a theme by adding one :root[data-theme="slug"] block that
+// redefines these variables. Nothing else in the stylesheet changes.
+// Contrast (WCAG): ink 16:1, subdued 8:1+, accent 7.8:1+ on dark.
+
+:root,
+:root[data-theme="default"] {
+  color-scheme: dark;
+
+  --bg: #0e0e10;
+  --surface: #17171a;
+  --border: #2c2c31;
+  --ink: #edeae3;
+  --ink-subdued: #b4b0a6;
+  --accent: #c9a84c;
+  --on-accent: #0e0e10;
+
+  --font-display: "Lora", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+
+  --radius: 6px;
+  --page-width: 64rem;
+}
+
+// Light variant of the default theme, for visitors who prefer it.
+// Contrast: ink 16:1, subdued 6.8:1, accent 5.9:1 on the light ground.
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]),
+  :root[data-theme="default"] {
+    color-scheme: light;
+
+    --bg: #fbf9f4;
+    --surface: #ffffff;
+    --border: #d9d4c7;
+    --ink: #1a1815;
+    --ink-subdued: #5c574d;
+    --accent: #7a5c10;
+    --on-accent: #ffffff;
+  }
+}
