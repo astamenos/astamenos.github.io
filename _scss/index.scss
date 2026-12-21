@@ -9,36 +9,4 @@
 // ────────────────────────────────────────────────────────────────────
 
 // Foundation: design tokens, reset, mixins, body texture
-@forward "palette";
-@forward "colors";
 @forward "typography";
-@forward "baseline";
-
-// Type levels: the five size/leading/weight/tracking/ink bindings
-@forward "type-levels";
-
-// Component styles
-@forward "buttons";
-@forward "safety-exit";
-@forward "cards";
-// Section band headers. Must precede "home" and "service": both carry #cta and
-// .psa-section overrides that tie on specificity and win only on source order.
-@forward "band";
-@forward "nav";
-@forward "footer";
-@forward "hours";
-
-// Layout & page-specific styles
-@forward "home";
-@forward "service";
-@forward "essay";
-@forward "feed";
-// Shared geometry for the two collapsible edge panels. Must precede both.
-@forward "spine";
-@forward "sidebar";
-@forward "framework";
-@forward "team";
-// @forward "sidebar-rail";
-
-// Token specimen page — /design-system/
-@forward "design-system";
