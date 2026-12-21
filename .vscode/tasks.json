@@ -24,7 +24,10 @@
 			"command": "npm run dev",
 			"problemMatcher": [],
 			"label": "npm: dev",
-			"group": "build",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
 			"options": {
 				"shell": {
 					"executable": "/bin/zsh",
@@ -40,10 +43,7 @@
 		{
 			"type": "shell",
 			"command": "npm run verify",
-			"group": {
-				"kind": "build",
-				"isDefault": true
-			},
+			"group": "build",
 			"problemMatcher": [],
 			"label": "npm: verify",
 			"options": {
