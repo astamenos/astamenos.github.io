@@ -1,0 +1,154 @@
+@use "base" as *;
+
+// ── Navigation ──────────────────────────────────────────────────────
+.nav-shell {
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  @include page-width;
+  padding-block: var(--space-2);
+}
+
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav-secondary {
+  @include page-width;
+  display: flex;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+}
+
+.nav-sec-card {
+  font-size: 0.9rem;
+  color: var(--ink-subdued);
+  text-decoration: none;
+}
+
+.nav-sec-card:hover,
+.nav-sec-card.active {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.nav-sec-chevron,
+.nav-sec-dropdown-menu {
+  display: none;
+}
+
+.page-title-banner {
+  @include page-width;
+  padding-block: var(--space-3);
+}
+
+.page-title-banner__eyebrow {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.page-title-banner__title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+}
+
+// ── Home ────────────────────────────────────────────────────────────
+main {
+  @include page-width;
+  padding-block: var(--space-5);
+}
+
+.intro {
+  margin-bottom: var(--space-5);
+}
+
+.intro h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+}
+
+.intro-line {
+  margin-top: var(--space-2);
+  max-width: 36rem;
+  font-size: 1.2rem;
+  color: var(--ink-subdued);
+}
+
+.work,
+.links {
+  margin-bottom: var(--space-5);
+}
+
+// Generic grid and card (class names come from the homepage markup).
+.grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 40rem) {
+  .grid--2,
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 150ms ease;
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--accent);
+}
+
+.card a {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.card h3 {
+  margin-bottom: var(--space-1);
+  font-size: 1.4rem;
+}
+
+.card p {
+  color: var(--ink-subdued);
+}
+
+.links li + li {
+  margin-top: var(--space-1);
+}
+
+// ── Footer ──────────────────────────────────────────────────────────
+.site-footer {
+  @include page-width;
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--ink-subdued);
+}

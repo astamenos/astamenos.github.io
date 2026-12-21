@@ -1,16 +1,6 @@
-// ── Naming convention ────────────────────────────────────────────────
-//  <prefix>-<element>          page-hero, nav-card, post-body
-//  <prefix>-<element>--mod     page-hero--single, nav-card--active
-//
-//  Prefix = page/layout namespace (svc, nav, hero, post, values, etc.)
-//  No new __ BEM elements. Existing card--formula__interior is legacy.
-//  Modifiers: --double-dash only.
-//  All classes: lowercase kebab. No camelCase, no underscores.
-// ────────────────────────────────────────────────────────────────────
-
-// Foundation: design tokens, reset, mixins, body texture
+// Order matters: tokens, then base, then components.
 @forward "typography";
-@forward "layout";
-@forward "card";
-@forward "nav";
-@forward "footer";
+@forward "tokens";
+@forward "base";
+@forward "components";
+@forward "cv";
