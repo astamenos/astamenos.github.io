@@ -5,7 +5,7 @@
   "scripts": {
     "predev": "lsof -ti:35729 | xargs kill -9 2>/dev/null || true",
     "dev": "bundle exec jekyll serve --livereload",
-    "build": "node node_modules/@tailwindcss/cli/dist/index.mjs -i assets/css/main.scss -o assets/css/main.css && bundle exec jekyll build",
+    "build": "bundle exec jekyll build",
     "verify": "bundle exec jekyll build --strict_front_matter --trace"
   },
   "dependencies": {
