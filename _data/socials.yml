@@ -1,0 +1,16 @@
+- title: LinkedIn
+  url: {{ site.linkedin_url }}
+- title: X
+  url: {{ site.x_url }}
+- title: Instagram
+  url: {{ site.instagram_url }}
+- title: Threads
+  url: {{ site.threads_url }}
+- title: GitHub
+  url: {{ site.github_url }}
+- title: Bluesky
+  url: {{ site.bluesky_url }}
+- title: YouTube
+  url: {{ site.youtube_url }}
+- title: Discord
+  url: {{ site.discord_url }}
