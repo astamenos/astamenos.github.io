@@ -1,0 +1,104 @@
+// ── Button Component (M3 Semantic Atom) ───────────────────────────────────────
+// Responsibility: Providing standardized, interactive touchpoints.
+
+/* Base Styles */
+.c-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sem-spacing-xs);
+  min-height: var(--site-button-min-height);
+  padding: var(--sem-spacing-md);
+  border-radius: var(--p-radius-0);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--sem-typescale-label-large-size);
+  line-height: var(--sem-typescale-label-large-line-height);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--site-motion-interaction-duration) var(--site-motion-easing-standard),
+    border-color var(--site-motion-interaction-duration) var(--site-motion-easing-standard),
+    color var(--site-motion-interaction-duration) var(--site-motion-easing-standard),
+    transform var(--site-motion-interaction-duration) var(--site-motion-easing-standard);
+  border: none;
+  user-select: none;
+
+  &:focus-visible {
+    outline: var(--site-focus-ring-width-thin) solid var(--site-focus-ring-color);
+    outline-offset: var(--site-focus-ring-offset);
+  }
+}
+
+.c-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sem-spacing-sm);
+}
+
+/* Primary Variant */
+.c-btn--primary {
+  &:hover {
+    box-shadow: 0 0 25px var(--site-button-hover-glow);
+  }
+
+  &:active {
+    transform: scale(var(--site-button-press-scale));
+  }
+}
+
+.c-btn .ph-arrow-right {
+  transition: transform var(--site-motion-interaction-duration) var(--site-motion-easing-standard);
+}
+
+.c-btn:is(:hover, :focus-visible) .ph-arrow-right {
+  transform: translateX(var(--site-button-arrow-offset));
+}
+
+/* Primary Variant */
+.c-btn--primary,
+.c-btn--secondary {
+  background-color: var(--site-action-surface);
+  color: var(--site-action-text);
+
+  &:hover {
+    background-color: var(--site-action-surface);
+    color: var(--site-action-text);
+  }
+}
+
+/* Outlined Variant */
+.c-btn--outline {
+  background-color: transparent;
+  border: var(--site-border-width) solid var(--sem-color-outline);
+  color: var(--sem-color-primary);
+
+  &:hover {
+    background-color: var(--sem-color-primary-container);
+  }
+}
+
+/* Text/Ghost Variant */
+.c-btn--text {
+  background-color: transparent;
+  color: var(--sem-color-primary);
+  padding: var(--sem-spacing-xs) var(--sem-spacing-sm);
+
+  &:hover {
+    background-color: var(--sem-color-primary-container);
+  }
+}
+
+/* Label text and icons follow the button color */
+.c-btn :is(span, i) {
+  color: inherit;
+}
+
+/* Inner spans keep the button typeface (icons keep their own font) */
+.c-btn span {
+  font-family: inherit;
+}

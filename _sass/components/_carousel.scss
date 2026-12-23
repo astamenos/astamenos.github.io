@@ -1,0 +1,146 @@
+.carousel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  transition: transform var(--sem-motion-duration-450) var(--site-motion-easing-standard);
+  will-change: transform;
+}
+
+.carousel-slide {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.carousel-slide > * {
+  height: 100%;
+}
+
+.carousel--testimonials .carousel-slide {
+  display: flex;
+  justify-content: center;
+}
+
+.carousel--testimonials .carousel-slide > .c-card,
+.carousel--testimonials .carousel-slide > .card--framed {
+  box-sizing: border-box;
+  width: min(100%, var(--site-carousel-content-max-width));
+  height: auto;
+  aspect-ratio: var(--site-testimonial-card-ratio);
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sem-spacing-sm);
+}
+
+.carousel-count {
+  color: var(--sem-color-on-surface-variant);
+  font-family: var(--font-mono, monospace);
+  font-size: var(--sem-typescale-label-small-size);
+  white-space: nowrap;
+}
+
+/* Carousel controls - consolidated */
+.carousel-btn {
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    padding: var(--sem-spacing-sm) var(--sem-spacing-sm);
+    border: var(--site-border-width) solid transparent;
+    border-radius: var(--sem-shape-none);
+    background-color: var(--sem-color-surface);
+    border-color: var(--p-color-ink-light);
+    color: var(--p-color-ink-light);
+    font-size: var(--site-nav-icon-size);
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--p-void-900);
+      background-color: var(--p-color-ink-light);
+      color: var(--p-void-900);
+
+      i {
+        color: var(--sem-color-surface);
+      }
+    }
+  }
+
+.carousel-dot {
+  display: inline-grid;
+  place-items: center;
+  border: var(--site-border-width) solid var(--sem-color-outline);
+  background-color: var(--sem-color-surface);
+  color: var(--sem-color-on-surface);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--sem-color-on-surface);
+    color: var(--sem-color-primary);
+  }
+
+  &:focus-visible {
+    outline: var(--site-focus-ring-width-thin) solid var(--site-focus-ring-color);
+    outline-offset: var(--site-focus-ring-offset);
+  }
+}
+
+// The button is a 24px touch target; the visible dot is its ::before.
+.carousel-dot {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+
+  &::before {
+    content: "";
+    box-sizing: border-box;
+    width: var(--site-carousel-dot-size);
+    height: var(--site-carousel-dot-size);
+    border: var(--site-border-width) solid var(--sem-color-outline);
+    border-radius: 50%;
+    background-color: var(--sem-color-surface);
+  }
+
+  &:hover::before,
+  &.active::before {
+    border-color: var(--sem-color-on-surface);
+  }
+
+  &.active::before {
+    background: var(--sem-color-primary);
+  }
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0; // each dot's 24px button already spaces them
+  margin: var(--sem-spacing-md);
+}
+
+@media (max-width: 48rem) {
+
+  .carousel--testimonials .carousel-slide > .c-card,
+  .carousel--testimonials .carousel-slide > .card--framed {
+    aspect-ratio: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    transition-duration: var(--site-motion-reduced-duration);
+  }
+}

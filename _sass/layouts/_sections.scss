@@ -1,0 +1,347 @@
+/*
+ * SECTION LAYOUT & FLOW CONTROL STYLES
+ * Responsibilities: Defining how structured content (sections) are laid out on a page.
+ */
+
+.page-body {
+  margin: var(--sem-spacing-xxl);
+  padding: var(--sem-spacing-xxl);
+}
+
+/* General section padding and flow control markers. */
+.page-body > :is(.page-section, .collection-section) {
+
+  padding-block: var(--sem-spacing-xxl);
+}
+
+.page-body > :is(.page-section, .collection-section):last-of-type {
+  margin: var(--sem-spacing-xxl);
+  padding: var(--sem-spacing-xxl);
+  padding-bottom: var(--sem-spacing-xl);
+}
+
+/* Make sections layout use article styling */
+.c-article__body {
+  padding: var(--sem-spacing-xxl);
+  margin: var(--sem-spacing-xxl);
+}
+
+.c-article__body section.section {
+  padding: var(--sem-spacing-xl) 0;
+}
+
+.c-article__body section.section:first-of-type {
+  padding-top: 0;
+}
+
+.c-article__body .links-section {
+  padding: var(--sem-spacing-xl) 0;
+}
+
+/* Keep label left-aligned, content full-width */
+.section-label {
+  padding: 0;
+  margin: 0 0 var(--sem-spacing-sm) 0;
+}
+
+.section-content {
+  padding: 0;
+  margin: 0;
+}
+
+/* ── Inner pages: match the homepage rhythm ─────────────────────────────── */
+.page-body,
+.c-article__body,
+.psa-embed-wrap {
+  width: var(--site-content-width);
+  margin: 0 auto;
+  padding: 4rem 0;
+}
+
+/* Nested wrappers must not add a second layer of spacing */
+:is(.page-body, .c-article__body) :is(.page-body, .c-article__body),
+.page-body > :is(.page-section, .collection-section),
+.page-body > :is(.page-section, .collection-section):last-of-type {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.c-article__body section.section,
+.c-article__body section.section:first-of-type,
+.page-body > :is(.page-section, .collection-section):not(:first-child) {
+  padding-block: 0 4rem;
+}
+
+:is(.page-body, .c-article__body) h2 {
+  margin: 0 0 var(--sem-spacing-md);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+
+/* Same inner spacing as the homepage: no stacked padding squeezing content */
+:is(.page-body, .c-article__body) {
+  .c-stack:not(.c-card),
+  .c-container {
+    width: 100%;
+    margin-inline: 0;
+    padding: 0;
+  }
+
+  .c-grid {
+    margin: var(--sem-spacing-xl) 0 0;
+    padding: 0;
+  }
+
+  section.c-stack {
+    margin-bottom: 4rem !important; /* overrides inline style */
+  }
+}
+
+.page-body .page-section-label h2 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.page-body .page-section-content {
+  gap: var(--sem-spacing-lg);
+}
+
+.page-body > .collection-section + .collection-section {
+  padding-top: 4rem;
+  border-top: var(--site-border-width) solid var(--sem-color-outline);
+}
+
+/* Divide hand-written sections (resources, services) */
+.page-body > .c-grid + h2,
+.page-body > .c-grid + .page-section {
+  margin-top: 4rem;
+  padding-top: 4rem;
+  border-top: var(--site-border-width) solid var(--sem-color-outline);
+}
+
+.page-body > h2.text-s {
+  color: var(--sem-color-text-primary);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* ── Case-study / sections layout ─────────────────────────────────────── */
+.sections-container .pull-quote {
+  margin: 0 0 4rem;
+  padding-inline-start: var(--sem-spacing-lg);
+  border-inline-start: 0.25rem solid var(--sem-color-primary);
+}
+
+.sections-container .pull-quote blockquote {
+  margin: 0;
+  max-width: 28ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--sem-color-text-primary);
+  text-wrap: balance;
+}
+
+/* Stacked: plain prose, one column, hairline between sections */
+.sections-container--stacked {
+  .c-card:not(.c-price) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  section.section > :not(h2),
+  .about-section .section-content {
+    max-width: 68ch;
+  }
+
+  .c-card:not(.c-price) p {
+    margin: 0 0 var(--sem-spacing-md);
+  }
+
+  section.section + section.section,
+  .pull-quote + section.section {
+    padding-top: 4rem;
+    border-top: var(--site-border-width) solid var(--sem-color-outline);
+  }
+}
+
+/* ── 404 ── */
+.error-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sem-spacing-md);
+  width: var(--site-content-width);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: 9rem 0 4rem;
+  text-align: center;
+
+  p {
+    margin: 0;
+    max-width: 52ch;
+  }
+
+  .error-code {
+    color: var(--sem-color-primary);
+    font-family: var(--font-mono);
+    font-size: clamp(5rem, 18vw, 12rem);
+    line-height: 1;
+  }
+
+  .error-heading {
+    margin: 0;
+    font-size: clamp(2rem, 4.5vw, 4rem);
+    line-height: 1.1;
+  }
+
+  .error-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sem-spacing-sm);
+    margin-block: var(--sem-spacing-lg);
+  }
+
+  .error-footnote {
+    font-size: var(--sem-typescale-body-small-size);
+  }
+}
+
+/* ── Price cards: 1 x 3 row, stacks on narrow screens ─────────────────── */
+.c-price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sem-spacing-lg);
+  align-items: stretch;
+  margin-block: var(--sem-spacing-lg);
+}
+
+@media (max-width: 62rem) {
+  .c-price-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.c-price {
+  gap: var(--sem-spacing-md);
+  height: 100%;
+
+  &--featured {
+    border-color: var(--sem-color-primary);
+  }
+
+  .c-price__badge {
+    margin: 0;
+    color: var(--sem-color-primary);
+    font-family: var(--font-mono);
+    font-size: var(--sem-typescale-label-small-size);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .c-price__name {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--sem-typescale-label-small-size);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sem-color-on-surface-variant);
+  }
+
+  .c-price__amount {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    line-height: 1;
+    color: var(--sem-color-text-primary);
+  }
+
+  .c-price__unit {
+    font-family: var(--font-mono);
+    font-size: var(--sem-typescale-label-small-size);
+    color: var(--sem-color-on-surface-variant);
+  }
+
+  .c-price__summary,
+  .c-price__features li {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .c-price__features {
+    display: grid;
+    gap: var(--sem-spacing-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding-inline-start: 1.5rem;
+      position: relative;
+
+      &::before {
+        content: "\2713";
+        position: absolute;
+        inset-inline-start: 0;
+        color: var(--sem-color-primary);
+      }
+    }
+  }
+
+  .c-price__bundles {
+    display: grid;
+    gap: var(--sem-spacing-xs);
+    margin: 0;
+    padding-top: var(--sem-spacing-md);
+    border-top: var(--site-border-width) solid var(--sem-color-outline);
+    font-size: 1rem;
+
+    > div {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--sem-spacing-md);
+    }
+
+    dt, dd { margin: 0; }
+    dt { color: var(--sem-color-on-surface-variant); }
+  }
+}
+
+.c-price-intro p,
+.c-price-note p {
+  max-width: 68ch;
+}
+
+/* ── Tables: full grid (vertical and horizontal lines) ────────────────── */
+:is(.page-body, .c-article__body, .post-body) table {
+  display: block;
+  max-width: 100%;
+  margin-block: var(--sem-spacing-lg);
+  overflow-x: auto;
+  border-collapse: collapse;
+  border: var(--site-border-width) solid var(--sem-color-outline);
+  font-size: 1rem;
+  line-height: 1.5;
+
+  th,
+  td {
+    padding: var(--sem-spacing-sm) var(--sem-spacing-md);
+    border: var(--site-border-width) solid var(--sem-color-outline);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  th {
+    background-color: var(--sem-color-surface);
+    font-family: var(--font-mono);
+    font-size: var(--sem-typescale-label-small-size);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}

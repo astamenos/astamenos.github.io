@@ -1,0 +1,75 @@
+// ── Hours Component (M3 Semantic Atom) ───────────────────────────────────────
+// Responsibility: Displaying availability/timezone information.
+
+/* Compact Variant (used in CTAs or footers) */
+.c-hours--compact {
+  display: flex;
+  align-items: center;
+  gap: var(--sem-spacing-sm);
+  font-size: var(--sem-typescale-label-small-size);
+
+  .c-hours__label {
+    font-weight: var(--md-sys-typeface-weight-medium);
+    color: var(--sem-color-on-surface);
+  }
+}
+
+/* Standard Variant (used in Sidebars or dedicated sections) */
+.c-hours {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sem-spacing-md);
+  padding: var(--sem-spacing-md);
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--sem-spacing-xs) var(--sem-spacing-md);
+    border-bottom: 1px solid var(--sem-color-outline);
+    padding-bottom: var(--sem-spacing-xs);
+  }
+
+  &__label {
+    font-weight: var(--md-sys-typeface-weight-bold);
+    font-size: var(--sem-typescale-title-small-size);
+  }
+
+  &__timezone {
+    font-family: var(--font-mono);
+    font-size: var(--sem-typescale-label-small-size);
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sem-spacing-xs);
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+
+    &--closed {
+      opacity: 0.5;
+      text-decoration: line-through;
+    }
+  }
+
+  &__day,
+  &__time {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__footer {
+    margin-top: var(--sem-spacing-sm);
+    padding-top: var(--sem-spacing-sm);
+    border-top: 1px solid var(--sem-color-outline);
+    font-style: italic;
+    font-size: var(--sem-typescale-body-small-size);
+  }
+}

@@ -1,0 +1,86 @@
+// ── CV page ─────────────────────────────────────────────────────────────────
+// Uses the same tokens as the rest of the site. No hard-coded colors.
+
+.cv-header,
+.cv-section {
+  width: var(--site-content-width);
+  margin-inline: auto;
+}
+
+.cv-header {
+  padding-block: var(--sem-spacing-xxl) var(--sem-spacing-lg);
+}
+
+.cv-name {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.1;
+
+  span {
+    display: block;
+    margin-bottom: var(--sem-spacing-sm);
+    font-family: var(--font-mono);
+    font-size: var(--sem-typescale-label-small-size);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sem-color-on-surface-variant);
+  }
+}
+
+.cv-contact {
+  margin-top: var(--sem-spacing-md);
+  color: var(--sem-color-on-surface-variant);
+}
+
+.cv-section {
+  padding-block: var(--sem-spacing-lg);
+  border-top: var(--site-border-width) solid var(--sem-color-outline);
+}
+
+.cv-section__title {
+  margin: 0 0 var(--sem-spacing-lg);
+  font-family: var(--font-mono);
+  font-size: var(--sem-typescale-label-small-size);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sem-color-on-surface-variant);
+}
+
+.cv-entry + .cv-entry {
+  margin-top: var(--sem-spacing-lg);
+}
+
+.cv-entry__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sem-spacing-sm);
+  font-family: var(--font-mono);
+  font-size: var(--sem-typescale-label-small-size);
+  color: var(--sem-color-on-surface-variant);
+}
+
+.cv-entry__title {
+  margin: var(--sem-spacing-xs) 0 0;
+  font-size: var(--sem-typescale-headline-small-size);
+}
+
+.cv-entry__role {
+  color: var(--sem-color-on-surface-variant);
+}
+
+.cv-entry__bullets {
+  margin: var(--sem-spacing-sm) 0 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+
+  li + li {
+    margin-top: 0.35rem;
+  }
+}
+
+@media print {
+  .c-nav,
+  .c-footer {
+    display: none;
+  }
+}

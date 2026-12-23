@@ -1,0 +1,81 @@
+/*
+ Copyright 2016 Google Inc. All rights reserved.
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+*/
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* Surface tint */
+  --sem-color-surface-tint: var(--sem-color-primary);
+  /* Surface tint color */
+  --sem-color-surface-tint-color: var(--sem-color-primary);
+  /* On error container */
+  --sem-color-on-error-container: var(--p-color-on-error-container-dark);
+  /* On error */
+  --sem-color-on-error: var(--p-color-on-error-dark);
+  /* Error container */
+  --sem-color-error-container: var(--p-color-error-container-dark);
+  /* On tertiary container */
+  --sem-color-on-tertiary-container: var(--p-forensic-100);
+  /* On tertiary */
+  --sem-color-on-tertiary: var(--p-void-900);
+  /* Tertiary container */
+  --sem-color-tertiary-container: var(--p-ember-gold-900);
+  /* Tertiary */
+  --sem-color-tertiary: var(--p-ember-gold-500);
+  /* Shadow */
+  --sem-color-shadow: var(--p-void-900);
+  /* Error */
+  --sem-color-error: var(--p-color-error-dark);
+  /* Outline */
+  // --sem-color-outline: var(--p-forensic-500);
+  /* On background */
+  --sem-color-on-background: var(--p-forensic-100);
+  /* Background */
+  --sem-color-background: var(--p-void-900);
+  /* Inverse on surface */
+  --sem-color-inverse-on-surface: var(--p-forensic-700);
+  /* Inverse surface */
+  --sem-color-inverse-surface: var(--p-forensic-100);
+  /* On surface variant */
+  --sem-color-on-surface-variant: var(--p-forensic-200);
+  /* On surface */
+  --sem-color-on-surface: var(--p-forensic-100);
+  /* Surface Variant */
+  --sem-color-surface-variant: var(--p-forensic-700);
+  /* Surface */
+  --sem-color-surface: var(--p-color-ink-palantir-dark);
+  /* On secondary container */
+  --sem-color-on-secondary-container: var(--p-forensic-100);
+  /* On secondary */
+  --sem-color-on-secondary: var(--p-void-900);
+  /* Secondary container */
+  --sem-color-secondary-container: var(--p-ember-gold-800);
+  /* Secondary */
+  --sem-color-secondary: var(--p-ember-gold-500);
+  /* Inverse primary */
+  --sem-color-inverse-primary: var(--p-ember-gold-900);
+  /* On primary container */
+  --sem-color-on-primary-container: var(--p-forensic-100);
+  /* On primary */
+  --sem-color-on-primary: var(--p-void-900);
+  /* Primary container */
+  --sem-color-primary-container: var(--p-ember-gold-800);
+  /* Primary */
+  --sem-color-primary: var(--p-ember-gold-400);
+  --sem-color-text-primary: var(--p-color-ink-light);
+  --sem-color-text-secondary: var(--p-color-ink-palantir-light);
+  --sem-color-text-tertiary: var(--p-ember-gold-300);
+}

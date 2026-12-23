@@ -1,0 +1,107 @@
+{% comment %}
+{% include hero.html variant="home" %}
+{% include hero.html cta_mode="service" %}
+{% endcomment %}
+{% assign v = include.variant | default: 'page' %}
+
+{% if v == 'home' %}
+{% assign title = page.name_line1 %}
+{% assign eyebrow = page.eyebrow %}
+{% assign lede = page.tagline_1 %}
+{% assign art = 'ASCII-Hero.jpg' %}
+{% else %}
+{% assign title = include.title | default: page.title %}
+{% assign eyebrow = page.eyebrow | default: include.category | default: page.category %}
+{% assign lede = page.tagline | default: include.lede | default: page.lede %}
+{% case page.concept %}
+{% when 'design' %}{% assign art = 'ASCII-Design.jpg' %}
+{% when 'community' %}{% assign art = 'Social-Preview.jpg' %}
+{% else %}{% assign art = 'ASCII-Tech.jpg' %}
+{% endcase %}
+{% endif %}
+
+{% assign key = page.url | split: '/' | join: ' ' | strip | replace: ' ', '-' | default: 'home' %}
+{% assign auto = '/assets/images/hero/' | append: key | append: '.jpg' %}
+{% assign auto_file = site.static_files | where: 'path', auto | first %}
+
+{%- comment -%} Parent fallback: a page with no art of its own inherits its section's (via back_url). {%- endcomment -%}
+{% if page.back_url %}
+  {% assign parent_key = page.back_url | split: '/' | join: ' ' | strip | replace: ' ', '-' %}
+  {% assign parent_path = '/assets/images/hero/' | append: parent_key | append: '.jpg' %}
+  {% assign parent_file = site.static_files | where: 'path', parent_path | first %}
+{% endif %}
+
+{% if page.hero_image %}
+  {% assign img_src = page.hero_image %}
+{% elsif auto_file %}
+  {% assign img_src = auto %}
+{% elsif parent_file %}
+  {% assign img_src = parent_path %}
+{% else %}
+  {% assign img_src = art | prepend: '/assets/images/' %}
+{% endif %}
+
+<section id="{% if v == 'home' %}hero{% else %}page-hero{% endif %}" class="c-section">
+  <div class="c-container">
+    <div class="c-hero c-hero--{{ v }}">
+      <div class="c-hero__content">
+        {% assign back = include.back_url | default: page.back_url %}
+        {% if v != 'home' and back %}
+        {% assign back_text = page.back_label | default: include.back_label %}
+        {% if back_text == nil or back_text == 'Back' %}
+        {% case back %}
+        {% when '/' %}{% assign back_text = 'Home' %}
+        {% when '/services/' %}{% assign back_text = 'Services' %}
+        {% when '/work/' %}{% assign back_text = 'Work' %}
+        {% when '/resources/' %}{% assign back_text = 'Resources' %}
+        {% when '/resources/tutorials/' %}{% assign back_text = 'Guides' %}
+        {% when '/about/' %}{% assign back_text = 'About' %}
+        {% else %}{% assign back_text = 'Back' %}
+        {% endcase %}
+        {% endif %}
+        <a href="{{ back | relative_url }}" class="c-btn c-btn--primary c-hero__back">
+          <i class="ph ph-arrow-left" aria-hidden="true"></i>
+          {{ back_text | escape }}
+        </a>
+        {% endif %}
+
+        {% if eyebrow %}<p class="label-medium c-hero__eyebrow">{{ eyebrow }}</p>{% endif %}
+        <h1 class="c-hero__title">{{ title }}</h1>
+        {% if lede %}<div class="body-large c-hero__copy">{{ lede | markdownify }}</div>{% endif %}
+
+        {% if page.tags and v != 'home' %}
+        <div class="c-hero__tags">
+          {% for tag in page.tags %}<span class="label-small c-hero__tag">{{ tag | escape }}</span>{% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="c-hero__actions">
+          {% if v == 'home' %}
+          <a href="{{ page.cta_url }}" class="c-btn c-btn--primary">{{ page.cta_label }}</a>
+          <a href="{{ page.cta2_url }}" class="c-btn c-btn--outline">{{ page.cta2_label }}</a>
+          {% elsif include.cta_mode == 'service' %}
+          <a href="{{ page.cta_url | default: '/intake' | relative_url }}" class="c-btn c-btn--primary">
+            <span>{{ include.cta_label | default: page.cta_label | default: 'Get in Touch' }}
+              <i class="c-hero__cta-icon {{ page.cta_icon | default: 'ph-fill ph-arrow-right' }}"
+                aria-hidden="true"></i></span>
+          </a>
+          {% if page.price %}<p class="body-small c-hero__price">{{ page.price }}</p>{% endif %}
+          {% elsif include.cta_mode == 'psa' %}
+          <a href="{{ page.pdf | relative_url }}" download class="c-btn c-btn--primary">Download PDF</a>
+          {% if page.date %}<p class="label-small c-hero__price">{{ page.date | date: "%B %Y" }}</p>{% endif %}
+          {% elsif include.cta_text or page.cta_text %}
+          <p class="body-small">{{ include.cta_text | default: page.cta_text }}</p>
+          {% endif %}
+          {% if v != 'home' %}
+          <a href="{{ site.hazards_url }}" class="c-btn c-btn--outline">Free AI Hazards Assessment</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="c-hero__image">
+        <img src="{{ img_src | relative_url }}" alt="{{ page.hero_image_alt | default: '' | escape }}" width="640"
+          height="480" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+</section>

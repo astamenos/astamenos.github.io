@@ -1,0 +1,171 @@
+/*
+ Copyright 2016 Google Inc. All rights reserved.
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+*/
+
+:root {
+  /* Emphasized decelerate easing (out) */
+  --sem-motion-easing-emphasized-decelerate-x0: 0.05000000074505806;
+  --sem-motion-easing-emphasized-decelerate-y0: 0.699999988079071;
+  --sem-motion-easing-emphasized-decelerate-x1: 0.10000000149011612;
+  --sem-motion-easing-emphasized-decelerate-y1: 1;
+  /* Emphasized accelerate easing (in) */
+  --sem-motion-easing-emphasized-accelerate-x0: 0.30000001192092896;
+  --sem-motion-easing-emphasized-accelerate-y0: 0;
+  --sem-motion-easing-emphasized-accelerate-x1: 0.800000011920929;
+  --sem-motion-easing-emphasized-accelerate-y1: 0.15000000596046448;
+  /* Standard decelerate easing (out) */
+  --sem-motion-easing-standard-decelerate-x0: 0;
+  --sem-motion-easing-standard-decelerate-y0: 0;
+  --sem-motion-easing-standard-decelerate-x1: 0;
+  --sem-motion-easing-standard-decelerate-y1: 1;
+  /* Standard accelerate easing (in) */
+  --sem-motion-easing-standard-accelerate-x0: 0.30000001192092896;
+  --sem-motion-easing-standard-accelerate-y0: 0;
+  --sem-motion-easing-standard-accelerate-x1: 1;
+  --sem-motion-easing-standard-accelerate-y1: 1;
+  /* Duration */
+  --sem-motion-duration-extra-long4: 1000ms;
+  --sem-motion-duration-extra-long3: 900ms;
+  --sem-motion-duration-extra-long2: 800ms;
+  --sem-motion-duration-extra-long1: 700ms;
+  --sem-motion-duration-long4: 600ms;
+  --sem-motion-duration-long3: 550ms;
+  --sem-motion-duration-long2: 500ms;
+  --sem-motion-duration-long1: 450ms;
+  --sem-motion-duration-medium4: 400ms;
+  --sem-motion-duration-medium3: 350ms;
+  --sem-motion-duration-medium2: 300ms;
+  --sem-motion-duration-medium1: 250ms;
+  --sem-motion-duration-short4: 200ms;
+  --sem-motion-duration-short3: 150ms;
+  --sem-motion-duration-short2: 100ms;
+  --sem-motion-duration-short1: 50ms;
+  /* Standard easing (in and out) */
+  --sem-motion-easing-standard-x0: 0.20000000298023224;
+  --sem-motion-easing-standard-y0: 0;
+  --sem-motion-easing-standard-x1: 0;
+  --sem-motion-easing-standard-y1: 1;
+  /* Linear easing */
+  --sem-motion-easing-linear-x0: 0;
+  --sem-motion-easing-linear-y0: 0;
+  --sem-motion-easing-linear-x1: 1;
+  --sem-motion-easing-linear-y1: 1;
+  /* Emphasized */
+  --sem-motion-easing-emphasized-x0: 0.20000000298023224;
+  --sem-motion-easing-emphasized-y0: 0;
+  --sem-motion-easing-emphasized-x1: 0;
+  --sem-motion-easing-emphasized-y1: 1;
+  /* Motion path */
+  --sem-motion-path-standard-path: 1;
+}
+
+.duration-50 {
+  transition-duration: var(--sem-motion-duration-short1);
+}
+
+.duration-100 {
+  transition-duration: var(--sem-motion-duration-short2);
+}
+
+.duration-150 {
+  transition-duration: var(--sem-motion-duration-short3);
+}
+
+.duration-200 {
+  transition-duration: var(--sem-motion-duration-short4);
+}
+
+.duration-250 {
+  transition-duration: var(--sem-motion-duration-medium1);
+}
+
+.duration-300 {
+  transition-duration: var(--sem-motion-duration-medium2);
+}
+
+.duration-350 {
+  transition-duration: var(--sem-motion-duration-medium3);
+}
+
+.duration-400 {
+  transition-duration: var(--sem-motion-duration-medium4);
+}
+
+.duration-450 {
+  transition-duration: var(--sem-motion-duration-long1);
+}
+
+.duration-500 {
+  transition-duration: var(--sem-motion-duration-long2);
+}
+
+.duration-550 {
+  transition-duration: var(--sem-motion-duration-long3);
+}
+
+.duration-600 {
+  transition-duration: var(--sem-motion-duration-long4);
+}
+
+.duration-700 {
+  transition-duration: var(--sem-motion-duration-extra-long1);
+}
+
+.duration-800 {
+  transition-duration: var(--sem-motion-duration-extra-long2);
+}
+
+.duration-900 {
+  transition-duration: var(--sem-motion-duration-extra-long3);
+}
+
+.duration-1000 {
+  transition-duration: var(--sem-motion-duration-extra-long4);
+}
+
+.easing-standard {
+  transition-timing-function: cubic-bezier(var(--sem-motion-easing-standard-x0),
+      var(--sem-motion-easing-standard-y0),
+      var(--sem-motion-easing-standard-x1),
+      var(--sem-motion-easing-standard-y1));
+}
+
+.easing-linear {
+  transition-timing-function: cubic-bezier(var(--sem-motion-easing-linear-x0),
+      var(--sem-motion-easing-linear-y0),
+      var(--sem-motion-easing-linear-x1),
+      var(--sem-motion-easing-linear-y1));
+}
+
+.easing-standard-accelerate {
+  transition-timing-function: cubic-bezier(var(--sem-motion-easing-standard-accelerate-x0),
+      var(--sem-motion-easing-standard-accelerate-y0),
+      var(--sem-motion-easing-standard-accelerate-x1),
+      var(--sem-motion-easing-standard-accelerate-y1));
+}
+
+.easing-standard-decelerate {
+  transition-timing-function: cubic-bezier(var(--sem-motion-easing-standard-decelerate-x0),
+      var(--sem-motion-easing-standard-decelerate-y0),
+      var(--sem-motion-easing-standard-decelerate-x1),
+      var(--sem-motion-easing-standard-decelerate-y1));
+}
+
+.easing-emphasized {
+  transition-timing-function: cubic-bezier(var(--sem-motion-easing-emphasized-x0),
+      var(--sem-motion-easing-emphasized-y0),
+      var(--sem-motion-easing-emphasized-x1),
+      var(--sem-motion-easing-emphasized-y1));
+}

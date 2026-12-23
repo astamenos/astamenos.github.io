@@ -1,0 +1,41 @@
+// Foundation: design tokens (via primitives), reset, mixins, body texture
+// Main entry point for the component library.
+// Imports primitives (raw values) and all component styles.
+
+@forward "primitives/spacing";
+@forward "primitives/radius";
+@forward "primitives/shadows";
+@forward "primitives/colors";
+@forward "primitives/typography";
+@forward "primitives/motion";
+@forward "semantic-tokens";
+
+@forward "themes/dark";
+@forward "themes/light";
+
+@forward "identity";
+
+@forward "layouts/intake";
+@forward "layouts/article";
+@forward "layouts/sections";
+@forward "layouts/design-portfolio";
+@forward "layouts/cv";
+
+@forward "components/button";
+@forward "components/card";
+@forward "components/carousel";
+@forward "components/cta";
+@forward "components/footer";
+@forward "components/faq";
+@forward "components/flow";
+@forward "components/hero";
+@forward "components/hours";
+@forward "components/newsletter";
+@forward "components/page-bits";
+@forward "components/progress-bar";
+@forward "components/reveal";
+@forward "components/search";
+
+@forward "components/layout";
+@forward "components/nav";
+@forward "components/grids";

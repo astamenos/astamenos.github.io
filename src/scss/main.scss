@@ -1,1 +1,146 @@
 @use "index" as *;
+
+// ── Problematic By Design: Identity Layer ───────────────────────────────
+// This file maps standard HTML elements and brand classes to our
+// semantic design tokens and typography families.
+
+:root {
+  --font-sans: 'Syne', 'Inter', 'DejaVu Sans', system-ui, sans-serif;
+  --font-mono: 'Kode Mono', monospace;
+  --font-serif: var(--font-mono);
+  --font-utility: var(--font-mono);
+  --body: var(--font-sans);
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html {
+  background: var(--p-void-900); // matches body, so margins never show a lighter page color
+}
+
+body {
+  margin: var(--sem-spacing-xl) auto 0; // no bottom margin: the footer ends the page
+  background: var(--p-void-900);
+  color: var(--p-color-ink-palantir-light);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography: Headers ────────────────────────────────────────────────── */
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-serif);
+  color: var(--p-color-white);
+  font-weight: 900;
+}
+
+h1 {
+  font-size: 96px;
+  line-height: 1.1;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 36px;
+  }
+}
+
+h2 {
+  font-size: 64px;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.display {
+  font-size: 128px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+main {
+  // background-color: var(--sem-color-surface);
+  min-height: 100vh;
+}
+
+a:not(:where(.c-btn, .skip-link, .c-nav__link, .c-nav__dropdown-link, .c-nav__action-item)):where(:link, :visited) {
+  color: var(--sem-color-primary);
+}
+
+// Links inside running text are underlined, so color is not the only cue (WCAG 1.4.1).
+:where(p, li, dd, blockquote) a:not(:where(.c-btn, .rc-tag-chip, .c-card__action, .c-card__link--framed, .skip-link, .c-nav *)):where(:link, :visited) {
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+// Hidden until focused. Kept out of inline styles so the :focus rule below can override it.
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  padding: 1rem 1.5rem;
+  background: #111;
+  color: #fff;
+  z-index: 9999;
+  text-decoration: none;
+}
+
+a.skip-link:focus,
+a.skip-link:hover {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 1rem 1.5rem;
+  background: var(--p-color-white);
+  color: var(--p-void-900);
+  z-index: 9999;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 0;
+  box-shadow: 0 0 0 2px var(--site-focus-ring-color); /* Use semantic focus color */
+}
+
+/* Hover changes color only. The focus ring appears for keyboard focus. */
+a:not(:where(.c-btn, .skip-link, .c-nav__link, .c-nav__dropdown-link, .c-nav__action-item)):where(:hover, :focus-visible) {
+  color: var(--sem-color-primary);
+}
+
+a:not(:where(.c-btn, .skip-link, .c-nav__link, .c-nav__dropdown-link, .c-nav__action-item)):focus-visible {
+  outline: var(--site-focus-ring-width-thin) solid var(--site-focus-ring-color);
+  outline-offset: var(--site-focus-ring-offset);
+}
+
+/*
+ * ACCESSIBILITY OVERRIDE: High Contrast Text for Image Backgrounds
+ * This rule ensures that any element with a background image (like marble patterns)
+ * uses a high-contrast text color, overriding potential theme token conflicts.
+ */
+[style*="background-image"] {
+  color: var(--p-color-ink-palantir-light) !important;
+}

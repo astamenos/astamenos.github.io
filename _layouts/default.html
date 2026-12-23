@@ -4,127 +4,106 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      {% if page.title %}{{ page.title }} — {{ site.author }}{% else %}{{ site.title }}{% endif %}
-    </title>
+    <meta name="darkreader-lock" content="true">
+    <meta name="color-scheme" content="dark light">
+    {% assign _title = "Apostolos Stamenos | Graphic and UI/UX Design" %}
+    {% if page.title %}{% capture _title %}{{ page.title }} — Apostolos Stamenos{% endcapture %}{%
+    endif %}
+    <title>{{ _title }}</title>
+    <link rel="canonical" href="{{ page.url | absolute_url }}" />
+    {% if page.redirect_to %}
+    <meta http-equiv="refresh" content="0;url={{ page.redirect_to | relative_url }}" />
+    <meta name="robots" content="noindex" />
+    {% endif %}
 
-    {% assign _desc = page.lede | default: page.description | default: "Bespoke solutions where
-    technology, rigorous
-    research, and principled advocacy meet." %}
-    <meta name="description" content="{{ _desc | strip_html | truncate: 160 }}" />
+    {% assign _desc = page.description | default: page.lede | default: site.description %}
+    {% assign _desc = _desc | strip_html | strip_newlines | truncate: 160 %}
+    <meta name="description" content="{{ _desc }}" />
+    <meta name="author" content="Apostolos Stamenos" />
 
     <!-- Open Graph / social preview -->
+    {% if page.layout == 'article' %}
+    <meta property="og:type" content="article" />
+    {% if page.date %}
+    <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}" />{% endif
+    %}
+    <meta property="article:author" content="Apostolos Stamenos" />
+    {% else %}
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="{{ page.url | absolute_url }}" />
-    <meta property="og:title"
-      content="{% if page.title %}{{ page.title }} — {{ site.author }}{% else %}{{ site.title }}{% endif %}" />
-    <meta property="og:description" content="{{ _desc | strip_html | truncate: 160 }}" />
-    <meta property="og:image" content="{{ '/assets/images/AS.png' | absolute_url }}" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="keywords"
-      content="institutional betrayal, institutional courage, coercive control, survivor advocacy, whistleblower support, AI safety, federal technology, biostatistics" />
-
-    {% if page.url == "/" %}
-    <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Apostolos Stamenos",
-    "areaServed": "US",
-    "knowsAbout": [
-      "institutional betrayal",
-      "institutional courage",
-      "coercive control",
-      "survivor advocacy",
-      "AI safety",
-      "biostatistics",
-      "whistleblower support",
-      "federal technology"
-    ],
-    "url": "{{ site.url }}",
-    "sameAs": [
-      "{{ site.linkedin_url }}",
-      "{{ site.github_url }}"
-    ]
-  }
-  </script>
     {% endif %}
+    <meta property="og:site_name" content="Apostolos Stamenos" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="{{ page.url | absolute_url }}" />
+    <meta property="og:title" content="{{ _title }}" />
+    <meta property="og:description" content="{{ _desc }}" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="{{ _title }}" />
+    <meta name="twitter:description" content="{{ _desc }}" />
+
 
     <link rel="icon" href="{{ '/assets/images/logo.svg' | relative_url }}" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="{{ '/assets/images/logo.svg' | relative_url }}" />
+    <!-- Google Fonts for Syne, Spectral, Manufacturing Consent, and Kode Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=MedievalSharp:wght@400&family=Cinzel+Decorative:wght@400;700&display=swap"
-      rel="stylesheet" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=UnifrakturCook:wght@400;700&family=Old+English+Text+MT&family=Times+New+Roman&display=swap"
-      rel="stylesheet" />
+      href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&family=Manufacturing+Consent&family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
     {% if page.noindex %}
-    <meta name="robots" content="noindex,nofollow" />{% endif %}
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
-    {% if page.extra_css %}
-    <link rel="stylesheet"
-      href="{{ '/assets/css/' | append: page.extra_css | append: '.css' | relative_url }}" />{%
-    endif %}
-    <link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <meta name="robots" content="noindex,nofollow" />
+    {% else %}
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
+    {% endif %}
+
+    <!-- Theme preferences  -->
+    <script>
+      // Blocking, inline, runs before any stylesheet paints. Applies a
+      // previously-chosen theme immediately so there is no flash of the
+      // wrong theme. No stored choice = follow the OS preference, which is
+      // handled purely in CSS (prefers-color-scheme) — nothing to do here.
+      (function () {
+        try {
+          var stored = localStorage.getItem('ouroboros-theme');
+          if (stored === 'light' || stored === 'dark') {
+            document.documentElement.setAttribute('data-theme', stored);
+          }
+        } catch (err) { /* localStorage may be blocked; OS preference still applies via CSS */ }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+    <link rel="stylesheet" type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" />
+    <link rel="stylesheet" type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" />
+
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.6.1/lottie.min.js"></script> -->
   </head>
 
-  {% assign _show_banner = false %}
-  {% if page.title and page.layout != 'home' and page.layout != 'foundation' and page.layout !=
-  'mission' and page.banner != false %}
-  {% assign _show_banner = true %}
-  {% endif %}
-  <body{% if _show_banner %} class="has-title-banner" {% endif %}>
-    <div class="nav-shell">
-      {% include nav.html %}
-      {% assign pu = page.url %}
-      <nav id="nav-secondary-menu" class="nav-secondary" aria-label="Section navigation">
-        {% for item in site.data.nav %}
-        {% assign is_active = false %}
-        {% if pu contains item.url %}{% assign is_active = true %}{% endif %}
-        {% for ap in item.active_paths %}{% if pu contains ap %}{% assign is_active = true %}{%
-        endif %}{% endfor %}
-        <div class="nav-sec-dropdown">
-          <a class="nav-sec-card{% if is_active %} active{% endif %}"
-            href="{{ item.url | relative_url }}">
-            <div class="nav-sec-item">
-              {{ item.title }}{% if item.children %} <i class="fas fa-chevron-down nav-sec-chevron"
-                aria-hidden="true"></i>{% endif %}
-            </div>
-          </a>
-          {% if item.children %}
-          <div class="nav-sec-dropdown-menu">
-            {% for child in item.children %}
-            <a class="nav-sec-child-card{% if pu contains child.url %} active{% endif %}"
-              href="{{ child.url | relative_url }}">
-              <div class="nav-sec-child-item">{{ child.title }}</div>
-            </a>
-            {% endfor %}
-          </div>
-          {% endif %}
-        </div>
-        {% endfor %}
-      </nav>
-
-      {% if _show_banner %}
-
-      <div class="page-title-banner">
-        {% if page.eyebrow %}<span class="page-title-banner__eyebrow">{{ page.eyebrow }}</span>{%
-        endif %}
-        <span class="page-title-banner__title">{{ page.title }}</span>
-      </div>
+  <body {% if page.hide_cta %} class="intake-margin" {% endif %}>
+    <!-- Skip Link for Accessibility (WCAG 2.4.1) -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <div class="nav-shell" aria-hidden="true"></div>
+    {% include nav.html %}
+    <main id="main">
+      {% if page.layout == 'home' %}
+      <!-- ── Hero ──────────────────────────────────────────────────────────────── -->
+      {% include hero.html variant="home" %}
       {% endif %}
-    </div>
+      <div class="c-container">
+        {{ content }}
+      </div>
+    </main>
 
-    <!-- Main content section -->
-    {{ content }}
-
-    <!-- Footer section -->
     {% include footer.html %}
 
-    <!-- Scripts section -->
-    <script defer src="/assets/js/search.js"></script>
-    <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
-    </body>
+    <!-- Scripts -->
+    <!-- <script type="module" src="{{ '/assets/js/pixelate.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script> -->
+    <script type="module" src="{{ '/assets/js/crt.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <script defer src="{{ '/assets/js/theme-switch.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <script defer src="{{ '/assets/js/noise.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <script src="{{ '/assets/js/progress-bar.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  </body>
 
 </html>

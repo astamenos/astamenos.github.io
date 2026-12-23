@@ -4,7 +4,7 @@
   "description": "Apostolos Stamenos website",
   "scripts": {
     "predev": "lsof -ti:35729 | xargs kill -9 2>/dev/null || true",
-    "sass:build": "sass --load-path=_scss --no-source-map src/scss/main.scss assets/css/main.css",
+    "sass:build": "sass --load-path=_sass --no-source-map src/scss/main.scss assets/css/main.css",
     "dev": "npm run sass:build && bundle exec jekyll serve --livereload",
     "build": "npm run sass:build && bundle exec jekyll build",
     "verify": "npm run sass:build && bundle exec jekyll build --strict_front_matter --trace"

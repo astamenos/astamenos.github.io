@@ -1,0 +1,237 @@
+// ── Footer Organism (M3 Semantic) ────────────────────────────────────────────
+// Responsibility: Layout and arrangement of social links, branding, and credits.
+
+.c-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh; // svh avoids mobile toolbar jump
+  padding: var(--sem-spacing-xl) var(--sem-spacing-lg);
+  background-color: var(--p-color-ink-dark);
+  border-top: 0.125rem solid var(--p-color-white);
+}
+
+// Decorative hexagon art. Absolutely positioned and pointer-transparent, so it
+// never takes part in layout. Bright at the top, fading out toward the content.
+.c-footer__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: url("../images/footer-hex.webp") center top / cover no-repeat;
+  opacity: 0.8;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 25%, transparent 72%);
+}
+
+.c-footer__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.6) 60%, rgb(0 0 0 / 0.25));
+  pointer-events: none;
+}
+
+.c-footer__inner {
+  // Content-height 2x2 grid, pinned to the bottom. The background image owns the space above.
+  flex: 0 0 auto;
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+  column-gap: var(--sem-spacing-xl);
+  row-gap: var(--sem-spacing-lg);
+  width: min(100%, var(--site-footer-content-max-width));
+  margin-inline: auto;
+}
+
+.c-footer__brand {
+  display: flex;
+  justify-self: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sem-spacing-sm);
+}
+
+.c-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--sem-spacing-xs);
+  align-items: center;
+}
+
+.c-footer__logo {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-self: center;
+  justify-self: center;
+}
+
+.c-footer__logo-mark {
+  // height: min(60svh, 85vw); // large, never overflows
+  height: var(--site-footer-logo-size);
+  width: auto;
+  mix-blend-mode: screen;
+  opacity: 1;
+}
+
+.c-footer__availability {
+  justify-self: center;
+  width: min(100%, 24rem);
+}
+
+.c-footer__availability .c-hours {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Vertically centers content */
+  align-items: center;
+  /* Centers content horizontally */
+  display: flex;
+  flex-direction: column;
+  /* Stacks Day and Hours vertically */
+  justify-content: center;
+  /* Centers content along the cross-axis (vertically) */
+  align-items: flex-start;
+  /* Aligns content to the left within the cell */
+  border-radius: var(--sem-shape-md);
+  background-color: var(--sem-color-surface);
+}
+
+.c-footer__social-link {
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    padding: var(--sem-spacing-sm) var(--sem-spacing-sm);
+    border: var(--site-border-width) solid transparent;
+    border-radius: var(--sem-shape-none);
+    background-color: var(--sem-color-surface);
+    border-color: var(--p-color-ink-light);
+    color: var(--p-color-ink-light);
+    font-size: var(--site-nav-icon-size);
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--p-void-900);
+      background-color: var(--p-color-ink-light);
+      color: var(--p-void-900);
+
+      i {
+        color: var(--sem-color-surface);
+      }
+    }
+  }
+
+.c-footer__availability .c-hours {
+  padding: var(--sem-spacing-md);
+  border: var(--site-border-width) solid var(--p-color-white);
+  border-radius: var(--sem-shape-none);
+  // color: var(--p-color-white);
+}
+
+
+.c-footer__availability .c-hours__day {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+// .c-footer__availability .c-hours__footer {
+//   // border-color: var(--p-color-white);
+// }
+
+.c-footer__availability .c-hours__response,
+.c-footer__availability .c-hours__after {
+  margin: 0;
+}
+
+.c-footer__social-link i {
+  display: block;
+  color: var(--p-color-white);
+}
+
+.c-footer__social-link:hover i {
+  color: var(--p-color-ink-dark);
+}
+
+.c-footer__credits {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sem-spacing-xs);
+  text-align: left;
+  font-size: var(--sem-typescale-body-small-size);
+}
+
+.c-footer__copy {
+  margin: 0;
+  color: var(--p-color-white);
+}
+
+.c-footer__copy a {
+  color: var(--p-color-white);
+  text-decoration-color: var(--p-color-white);
+  text-underline-offset: var(--sem-spacing-xs);
+}
+
+.c-footer__copy a:hover {
+  color: var(--p-color-white);
+}
+
+// Disclaimer Bar (The "Footer Sub-organism")
+.c-disclaimer-bar__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sem-spacing-sm);
+}
+
+.c-disclaimer-bar__link {
+  font-size: inherit;
+  color: var(--site-action-surface);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Stack the four blocks vertically, in source order. No explicit grid-row on
+// any block, so auto-placement does the work.
+@media (max-width: 62rem) {
+
+  // The extra .c-footer raises specificity above utility grid classes on the same element.
+  .c-footer .c-footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    grid-auto-columns: minmax(0, 1fr);
+    row-gap: var(--sem-spacing-xl);
+  }
+
+  // A leftover column span (e.g. .col-span-1) on a block would create extra
+  // implicit columns in a one-column grid. Pin every block to the single column.
+  .c-footer .c-footer__inner > .c-footer__brand {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: stretch;
+  }
+}
+
+@media (max-width: 42rem) {
+  .c-footer__bg {
+    background-size: auto 55%;
+    // Keeps white text at 4.5:1 or better where it sits over the brightest hexagons
+    opacity: 0.55;
+  }
+
+  .c-footer {
+    padding: var(--sem-spacing-xl) var(--sem-spacing-md);
+  }
+
+  .c-footer .c-footer__inner {
+    row-gap: var(--sem-spacing-lg);
+  }
+}

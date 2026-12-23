@@ -1,3 +1,26 @@
-<footer class="site-footer">
-  <p>&copy; 2026 Apostolos Stamenos</p>
+<!-- ── Footer ─────────────────────────────────────────────────── -->
+<footer class="c-footer">
+  <div class="c-footer__bg" aria-hidden="true"></div>
+  <div class="c-footer__scrim" aria-hidden="true"></div>
+
+  <div class="c-footer__inner grid-layout">
+    <div class="c-footer__brand col-span-auto">
+      <nav class="c-footer__links col-social-links" aria-label="Social links">
+        <a href="{{ site.github_url }}" target="_blank" rel="noopener noreferrer" class="c-footer__social-link"
+          aria-label="GitHub"><i class="ph-fill ph-github-logo" aria-hidden="true"></i></a>
+        <a href="{{ site.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="c-footer__social-link"
+          aria-label="LinkedIn"><i class="ph-fill ph-linkedin-logo" aria-hidden="true"></i></a>
+        {% if site.substack_url %}
+        <a href="{{ site.substack_url }}" target="_blank" rel="noopener noreferrer" class="c-footer__social-link"
+          aria-label="Substack"><i class="ph-fill ph-bookmark" aria-hidden="true"></i></a>
+        {% endif %}
+      </nav>
+    </div>
+
+    <div class="c-footer__brand col-span-auto">
+      <div class="c-footer__credits">
+        <p class="c-footer__copy">&copy; {{ 'now' | date: "%Y" }} {{ site.author }}. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
 </footer>

@@ -1,0 +1,108 @@
+// .c-cta {
+//   box-sizing: border-box;
+//   padding: var(--sem-spacing-xl) var(--sem-spacing-xl);
+//   color: var(--p-color-white);
+//   background-color: var(--p-color-ink-dark);
+// }
+
+#cta {
+  position: relative;
+  isolation: isolate;
+  // background-color: var(--sem-color-surface);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat;
+  border: var(--site-border-width-emphasis) solid var(--sem-color-primary);
+}
+
+#cta::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: url("../images/Abstract.jpg");
+  background-position: center;
+  background-size: cover;
+  content: "";
+  opacity: 0.7;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.c-cta__inner {
+  background-color: var(--sem-color-hero-bg);
+  border: var(--site-border-width-lg) solid var(--sem-color-hero-title);
+  display: grid;
+  self-justify: center;
+  grid-template-columns: 1fr;
+  align-items: center;
+  margin: var(--sem-spacing-xxl);
+  padding: var(--sem-spacing-xxl);
+  gap: var(--sem-spacing-xl);
+  // width: min(100%, var(--site-footer-content-max-width));
+  // margin-inline: auto;
+}
+
+.c-cta__copy {
+  min-width: 0;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  > p {
+    max-width: 62ch;
+  }
+
+  > .rc-tag-chip {
+    margin: 0 0 var(--sem-spacing-xs);
+    font-family: var(--font-mono);
+  }
+
+  > h2 {
+    margin: 0 0;
+    font-weight: 900;
+  }
+}
+
+
+@media (max-width: 42rem) {
+  .c-cta__inner {
+    padding: var(--sem-spacing-lg);
+    gap: var(--sem-spacing-lg);
+  }
+}
+
+#cta .c-hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sem-spacing-md);
+}
+
+@media (max-width: 62rem) {
+  #cta .c-cta__inner {
+    margin: var(--sem-spacing-md);
+    padding: var(--sem-spacing-lg);
+    gap: var(--sem-spacing-lg);
+    border-width: var(--site-border-width);
+    text-align: center;
+  }
+
+  #cta .c-cta__copy > p {
+    margin-inline: auto;
+  }
+
+  #cta .c-cta__copy > h2 {
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
+    text-wrap: balance;
+  }
+
+  #cta .c-hero__buttons {
+    flex-direction: column;
+    width: min(100%, 26rem);
+    margin-inline: auto;
+
+    .c-btn {
+      width: 100%;
+    }
+  }
+}

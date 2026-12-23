@@ -1,0 +1,13 @@
+// Radius Scale (Raw)
+// This is the source of truth for all border-radius values.
+// Theme-aware components should use semantic tokens that reference this.
+
+:root {
+  --p-radius-0: var(--p-space-0);
+  --p-radius-xs: var(--p-space-12);
+  --p-radius-sm: var(--p-space-25);
+  --p-radius-md: var(--p-space-50);
+  --p-radius-lg: var(--p-space-75);
+  --p-radius-xl: var(--p-space-100);
+  --p-radius-full: 9999px;
+}

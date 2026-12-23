@@ -1,31 +1,31 @@
 ---
-layout: default
+layout: home
+name_line1: Apostolos Stamenos
+eyebrow: Graphic and UI/UX design
+tagline_1: Graphic and UI/UX designer. Statistician. Builder of private AI.
+cta_label: View work
+cta_url: "#work"
+cta2_label: Read the CV
+cta2_url: "/cv/"
 description: "Graphic and UI/UX design by Apostolos Stamenos."
 ---
-<main id="main">
-  <header class="intro">
-    <h1>Apostolos Stamenos</h1>
-    <p class="intro-line">Graphic and UI/UX designer. Statistician. Builder of private AI.</p>
-  </header>
 
-  <section class="work" aria-labelledby="work-heading">
-    <h2 id="work-heading">Work</h2>
-    <ul class="grid grid--2">
-      <li class="card">
-        <a href="{{ '/portfolio/PBD.html' | relative_url }}">
-          <h3>Problematic By Design</h3>
-          <p>A design system showcase and accessibility audit. Type hierarchy, interactions, and a light and dark mode.</p>
-        </a>
-      </li>
-    </ul>
-  </section>
+<section id="work" class="c-section">
+  <div class="c-container">
+    <div class="c-stack">
+      <header class="c-stack">
+        <p class="rc-tag-chip">Selected work</p>
+        <h2 class="text-s">Work</h2>
+      </header>
+    </div>
 
-  <section class="links" aria-labelledby="links-heading">
-    <h2 id="links-heading">Elsewhere</h2>
-    <ul>
-      <li><a href="{{ '/cv/' | relative_url }}">CV</a></li>
-      <li><a href="https://ouroborosconsulting.org">OUROBOROS Consulting</a> (private AI for confidential data)</li>
-      <li><a href="{{ site.linkedin_url }}">LinkedIn</a></li>
-    </ul>
-  </section>
-</main>
+    <div class="c-grid c-grid--2">
+      <article class="c-card c-stack">
+        <p class="rc-tag-chip">Design system</p>
+        <h3 class="authority c-card__title">Problematic By Design</h3>
+        <p>A design system showcase and accessibility audit. Type hierarchy, interactions, and a light and dark mode.</p>
+        <a href="{{ '/portfolio/PBD.html' | relative_url }}" class="c-btn c-btn--outline">View</a>
+      </article>
+    </div>
+  </div>
+</section>

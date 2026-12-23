@@ -1,9 +1,7 @@
 title: Apostolos Stamenos
 author: Apostolos Stamenos
-description: >
-  Apostolos Stamenos. Statistics, systems, and stories. Federal
-  technology, biostatistics, personality psychopathology, and the
-  writing that ties them together.
+description: >-
+  Graphic and UI/UX design by Apostolos Stamenos.
 
 url: "https://astamenos.github.io"
 baseurl: ""
@@ -18,12 +16,10 @@ plugins:
   - jekyll-sitemap
 
 # Social URLs — referenced in _includes/footer.html as site.<key>
-description: >-
-  Private AI engineer and AI privacy consultant. Local LLMs, AI governance, and data audits for organizations that cannot afford a leak.
 contact_url: /intake
 figma_url: https://www.figma.com/@astamenos
 threads_url: https://www.threads.net/@astamenos5/
-github_url: https://github.com/OUROBOROS-Consulting
+github_url: https://github.com/astamenos
 linkedin_url: https://www.linkedin.com/in/astamenos
 substack_url: https://astamenos.substack.com
 hazards_url: https://stamenos.gumroad.com/l/ai-hazards?wanted=true
